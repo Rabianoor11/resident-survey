@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Resident Feedback Survey</title>
+  <style>
+    /* General body styles */
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #e0f7fa, #ffffff); /* You can replace with image */
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* Form container */
+    .survey-container {
+      background: rgba(255,255,255,0.95);
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      max-width: 600px;
+      width: 100%;
+    }
+
+    /* Logo */
+    .logo-container {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .logo {
+      max-width: 120px;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    /* Form heading */
+    .survey-container h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    /* Form fields */
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #555;
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    select {
+      appearance: none;
+      background: #fff;
+    }
+
+    /* Radio groups */
+    .radio-group {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .radio-group label {
+      font-weight: normal;
+      color: #555;
+    }
+
+    /* Submit button */
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #4CAF50;
+      border: none;
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #388e3c;
+    }
+
+    /* Footer / small note */
+    .note {
+      margin-top: 15px;
+      font-size: 12px;
+      color: #888;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="survey-container">
+    <!-- Logo -->
+    <div class="logo-container">
+      <img src="C:\Users\HP\Downloads\SurveyForm\logo-rahbar.png" alt="Society Logo" class="logo">
+    </div>
+
+    <h2>Resident Feedback Survey</h2>
+    
+    <form id="surveyForm">
+      <label>House #:</label>
+      <input type="text" id="house" required>
+
+      <label>Name:</label>
+      <input type="text" id="name" required>
+
+      <label>Contact:</label>
+      <input type="text" id="contact" required>
+
+      <label>Cleanliness (1–5):</label>
+      <div class="radio-group">
+        <label><input type="radio" name="Cleanliness" value="1">1</label>
+        <label><input type="radio" name="Cleanliness" value="2">2</label>
+        <label><input type="radio" name="Cleanliness" value="3">3</label>
+        <label><input type="radio" name="Cleanliness" value="4">4</label>
+        <label><input type="radio" name="Cleanliness" value="5">5</label>
+      </div>
+
+      <label>Security (Yes/No):</label>
+      <div class="radio-group">
+        <label><input type="radio" name="Security" value="Yes">Yes</label>
+        <label><input type="radio" name="Security" value="No">No</label>
+      </div>
+
+      <label>Street Lights (Yes/No):</label>
+      <div class="radio-group">
+        <label><input type="radio" name="Street_Lights" value="Yes">Yes</label>
+        <label><input type="radio" name="Street_Lights" value="No">No</label>
+      </div>
+
+      <label>Garbage Collection (Yes/No):</label>
+      <div class="radio-group">
+        <label><input type="radio" name="Garbage_Collection" value="Yes">Yes</label>
+        <label><input type="radio" name="Garbage_Collection" value="No">No</label>
+      </div>
+
+      <label>Parks Maintenance (1–5):</label>
+      <div class="radio-group">
+        <label><input type="radio" name="Parks_Maintenance" value="1">1</label>
+        <label><input type="radio" name="Parks_Maintenance" value="2">2</label>
+        <label><input type="radio" name="Parks_Maintenance" value="3">3</label>
+        <label><input type="radio" name="Parks_Maintenance" value="4">4</label>
+        <label><input type="radio" name="Parks_Maintenance" value="5">5</label>
+      </div>
+
+      <label>Community Events Satisfaction:</label>
+      <select id="events" required>
+        <option value="">Select</option>
+        <option value="Very Satisfied">Very Satisfied</option>
+        <option value="Satisfied">Satisfied</option>
+        <option value="Neutral">Neutral</option>
+        <option value="Dissatisfied">Dissatisfied</option>
+        <option value="Very Dissatisfied">Very Dissatisfied</option>
+      </select>
+
+      <label>Remarks:</label>
+      <textarea id="remarks" placeholder="Any additional comments"></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <p class="note">Your responses are confidential and submitted securely.</p>
+  </div>
+
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/AKfycbzCcB0QFgRfiwrqr_1sXGHLykX1eR4e4tzztd7GOe1nNbTPzMYO8RhBrH6d_k5Sk3G6/exec"; // <-- replace with your Apps Script /exec URL
+
+    const form = document.getElementById('surveyForm');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const payload = {
+        House_No: document.getElementById('house').value,
+        Name: document.getElementById('name').value,
+        Contact: document.getElementById('contact').value,
+        Cleanliness: document.querySelector('input[name="Cleanliness"]:checked')?.value || '',
+        Security: document.querySelector('input[name="Security"]:checked')?.value || '',
+        Street_Lights: document.querySelector('input[name="Street_Lights"]:checked')?.value || '',
+        Garbage_Collection: document.querySelector('input[name="Garbage_Collection"]:checked')?.value || '',
+        Parks_Maintenance: document.querySelector('input[name="Parks_Maintenance"]:checked')?.value || '',
+        Events: document.getElementById('events').value,
+        Remarks: document.getElementById('remarks').value
+      };
+
+      try {
+        await fetch(scriptURL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        alert('✅ Thank you! Your feedback has been submitted.');
+        form.reset();
+      } catch (err) {
+        console.error(err);
+        alert('⚠️ Error submitting form.');
+      }
+    });
+  </script>
+</body>
+</html>
